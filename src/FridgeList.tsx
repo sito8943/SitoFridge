@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native"
 
-import { Card } from "@/components"
+import { Card, ExpiryBadge } from "@/components"
 import { type FridgeItem } from "@/lib/models/FridgeItem"
 
 const FridgeList: React.FC<{
@@ -16,10 +16,10 @@ const FridgeList: React.FC<{
               {item.quantity} {item.unit}
             </Text>
           </View>
-          <Text style={styles.meta}>
-            {item.location}
-            {item.expiresAt ? ` · exp ${item.expiresAt}` : ""}
-          </Text>
+          <View style={styles.meta}>
+            <Text style={styles.location}>{item.location}</Text>
+            <ExpiryBadge expiresAt={item.expiresAt} />
+          </View>
         </Card>
       ))}
     </ScrollView>
@@ -33,5 +33,11 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "baseline", gap: 12 },
   name: { fontSize: 18, fontWeight: "600" },
   quantity: { fontSize: 14, color: "#666" },
-  meta: { fontSize: 12, color: "#888", marginTop: 4 },
+  meta: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    marginTop: 6,
+  },
+  location: { fontSize: 12, color: "#888" },
 })
